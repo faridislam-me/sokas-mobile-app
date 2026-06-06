@@ -4,6 +4,8 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.OvershootInterpolator
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
@@ -25,6 +27,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun wireDemoClicks() {
+        bindJoinButton()
         bindClick(R.id.headerRow, "Room header")
         bindClick(R.id.viewerPill, "Viewer count")
         bindClick(R.id.seatsRowOne, "Seat")
@@ -40,15 +43,29 @@ class MainActivity : AppCompatActivity() {
         bindClick(R.id.medalRow, "Medal")
     }
 
+    private fun bindJoinButton() {
+        val joinButton = findViewById<TextView>(R.id.joinNowButton) ?: return
+        joinButton.isClickable = true
+        joinButton.isFocusable = true
+        joinButton.setOnClickListener {
+            animateClick(joinButton)
+            joinButton.text = "Joined"
+            joinButton.setBackgroundResource(R.drawable.bg_joined)
+            Toast.makeText(this, "Joined successfully", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun bindClick(id: Int, label: String) {
         val view = findViewById<View>(id) ?: return
         bindRecursively(view, label)
     }
 
     private fun bindRecursively(view: View, label: String) {
+        if (view.id == R.id.joinNowButton) return
         view.isClickable = true
         view.isFocusable = true
         view.setOnClickListener {
+            animateClick(view)
             Toast.makeText(this, "$label clicked", Toast.LENGTH_SHORT).show()
         }
         if (view is ViewGroup) {
@@ -56,5 +73,24 @@ class MainActivity : AppCompatActivity() {
                 bindRecursively(view.getChildAt(index), label)
             }
         }
+    }
+
+    private fun animateClick(view: View) {
+        view.animate().cancel()
+        view.animate()
+            .scaleX(0.88f)
+            .scaleY(0.88f)
+            .alpha(0.78f)
+            .setDuration(80)
+            .withEndAction {
+                view.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .alpha(1f)
+                    .setDuration(220)
+                    .setInterpolator(OvershootInterpolator(2.4f))
+                    .start()
+            }
+            .start()
     }
 }
