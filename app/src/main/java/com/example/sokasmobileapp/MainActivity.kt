@@ -5,12 +5,15 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.OvershootInterpolator
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CircleCrop
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +26,18 @@ class MainActivity : AppCompatActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
         }
         setContentView(R.layout.activity_main)
+        loadProfilePhoto()
         wireDemoClicks()
+    }
+
+    private fun loadProfilePhoto() {
+        val avatar = findViewById<ImageView>(R.id.profileAvatarImage) ?: return
+        Glide.with(this)
+            .load(PROFILE_PHOTO_URL)
+            .placeholder(R.drawable.ic_person_placeholder)
+            .error(R.drawable.ic_person_placeholder)
+            .transform(CircleCrop())
+            .into(avatar)
     }
 
     private fun wireDemoClicks() {
@@ -92,5 +106,9 @@ class MainActivity : AppCompatActivity() {
                     .start()
             }
             .start()
+    }
+
+    companion object {
+        private const val PROFILE_PHOTO_URL = "https://randomuser.me/api/portraits/men/75.jpg"
     }
 }

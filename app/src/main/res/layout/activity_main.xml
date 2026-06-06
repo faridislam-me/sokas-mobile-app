@@ -756,11 +756,12 @@
                     android:background="@drawable/bg_profile_avatar_ring" />
 
                 <ImageView
+                    android:id="@+id/profileAvatarImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="12dp"
-                    android:src="@drawable/ic_person_placeholder"
-                    android:tint="#2C1B14" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_person_placeholder" />
 
                 <View
                     android:layout_width="24dp"
