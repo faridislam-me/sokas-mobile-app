@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sokas Mobile App</string>
+    <string name="normal_voice_room">Normal VoiceRoom 1</string>
+    <string name="luna_play">Luna Play</string>
+    <string name="members_500">Members: 500</string>
+    <string name="join_now">Join Now</string>
+    <string name="tanvir_vii">TANVIR VII</string>
+    <string name="id_20453220">Id: 20453220</string>
+    <string name="followers_148">148 Followers</string>
+    <string name="age_18">Age 18</string>
+    <string name="bangladesh">Bangladesh</string>
+    <string name="admin">Admin</string>
+    <string name="owner">Owner</string>
+    <string name="coins_seller">coin\'s Seller</string>
+    <string name="host">Host</string>
+    <string name="agency">Agency</string>
+</resources>
+
